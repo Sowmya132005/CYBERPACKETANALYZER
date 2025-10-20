@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>CyberPacketAnalyzer - Alerts</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-4">
+  <div class="container">
+    <h1 class="mb-3">Alerts</h1>
+    <a href="/" class="btn btn-sm btn-secondary mb-3">Back</a>
+    <ul class="list-group">
+    {% for a in alerts %}
+      <li class="list-group-item">
+        <strong>{{ a[6] }}</strong><br/>
+        Source: {{ a[1] }} → Dest: {{ a[2] }} <br/>
+        Time: {{ a[7] }}
+      </li>
+    {% else %}
+      <li class="list-group-item">No alerts found.</li>
+    {% endfor %}
+    </ul>
+  </div>
+</body>
+</html>
